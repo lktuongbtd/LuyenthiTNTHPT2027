@@ -1,0 +1,41 @@
+{
+  "name": "luyen-toan-tnthpt2027",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Luyện Toán TN.THPT2027 - webapp luyện thi tốt nghiệp THPT môn Toán",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "next dev",
+    "dev:api": "tsx server-dev/server.ts",
+    "build": "next build",
+    "build:gas": "node scripts/build-gas.mjs",
+    "preview": "node scripts/serve-out.mjs",
+    "verify": "tsx scripts/verify.ts",
+    "test:gas": "node scripts/build-gas.mjs && node tests/gas-mock.mjs",
+    "test:api": "node tests/dev-flow.mjs",
+    "test": "npm run verify && npm run test:gas && npm run test:api"
+  },
+  "dependencies": {
+    "katex": "0.16.11",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "read-excel-file": "^5.8.8"
+  },
+  "devDependencies": {
+    "@types/katex": "0.16.7",
+    "@types/node": "20.17.6",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "autoprefixer": "10.4.20",
+    "esbuild": "^0.24.0",
+    "pdf-lib": "^1.17.1",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.15",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}

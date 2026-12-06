@@ -1,0 +1,60 @@
+# Tự động kiểm thử, build web tĩnh và đăng lên GitHub Pages mỗi khi đẩy mã lên nhánh main.
+# Cần bật: Settings → Pages → Build and deployment → Source: GitHub Actions
+# Tuỳ chọn: Settings → Secrets and variables → Actions → Variables → API_URL = địa chỉ Web App Apps Script (.../exec)
+name: Triển khai GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Cài thư viện
+        run: npm ci
+      - name: Kiểm thử ngân hàng câu hỏi, máy chủ Apps Script (mô phỏng) và API
+        run: npm test
+        env:
+          VERIFY_SEEDS: "60"
+      - name: Cấu hình Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build web tĩnh
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+      - name: Lưu tệp Code.gs cho Apps Script
+        uses: actions/upload-artifact@v4
+        with:
+          name: apps-script-Code.gs
+          path: gas/dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
