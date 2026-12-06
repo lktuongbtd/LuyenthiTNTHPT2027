@@ -1,4 +1,4 @@
 {
-  "apiUrl": "https://script.google.com/macros/s/AKfycbwrpqZln_3kxqE_FqJGm91TJKJmGSzjRQIiNkgPUQ-lWVYJ7SjZ2gz-iF3TSgufpakN/exec",
+  "apiUrl": " https://script.google.com/macros/s/AKfycbztMbPChY54h_1vnbqzK-KVnMUieAgRcv886cw5C3-FjxHGLbT6zLzivvsDSUm3hS74/exec",
   "huongDan": "Địa chỉ Web App của Google Apps Script. Muốn đổi máy chủ: sửa apiUrl rồi Commit; mọi người mở web sẽ tự kết nối, không phải nhập."
 }
